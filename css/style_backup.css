@@ -1,0 +1,188 @@
+:root{
+  --bg: #f3e8e6;          /* 연한 베이지/핑크 배경 */
+  --teal: #22d3c5;        /* PORTFOLIO 글자색 + HOME 버튼 */
+  --text: #6b4a43;        /* 가운데 인사말 갈색 */
+  --about: #d6a2d6;       /* ABOUT 버튼 */
+  --work: #5b3b35;        /* WORK 버튼 */
+  --contact: #2f80ed;     /* CONTACT 버튼 */
+  --max: 1100px;
+}
+
+*{ box-sizing: border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  background: var(--bg);
+  font-family: "Montserrat", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: #111;
+}
+
+.container{
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+/* 상단 pill nav */
+header{
+  display:flex;
+  justify-content:center;
+  padding-top: 6px;
+}
+
+.nav{
+  display:flex;
+  gap: 18px;
+  align-items:center;
+}
+
+.pill{
+  display:inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.pill.home{ background: var(--teal); }
+.pill.about{ background: var(--about); }
+.pill.work{ background: var(--work); }
+.pill.contact{ background: var(--contact); }
+
+.pill:hover{ transform: translateY(-1px); }
+
+/* 메인 레이아웃 */
+main{
+  position: relative;
+  min-height: calc(100vh - 64px);
+  display:flex;
+  flex-direction: column;
+  align-items:center;
+  justify-content: center;
+  padding-bottom: 70px;
+}
+
+/* 큰 PORTFOLIO */
+.big-title{
+  margin: 0 0 30px;
+  font-weight: 200;
+  font-size: 120px;
+  letter-spacing: .28em;     /* 글자 사이 넓게 */
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+/* 중앙 텍스트 */
+.center-text{
+  text-align:center;
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+/* 하단 색 점(사각형 confetti) */
+.confetti{
+  position:absolute;
+  left:0; right:0;
+  bottom: 18px;
+  height: 120px;
+  pointer-events:none;
+}
+
+.dot{
+  position:absolute;
+  width: 10px;
+  height: 10px;
+  opacity: 0.95;
+}
+
+/* 화면 크기 대응 */
+@media (max-width: 900px){
+  .big-title{
+    font-size: 72px;
+    letter-spacing: .18em;
+  }
+  .center-text{ font-size: 16px; }
+}
+
+
+
+/* ===== WORK PAGE ===== */
+
+.work-wrap{
+  position: relative;
+  min-height: calc(100vh - 120px);
+}
+
+/* 큰 WORK 타이틀 */
+.work-title{
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  font-size: 160px;      /* 더 큼 */
+  letter-spacing: .28em;
+  font-weight: 300;
+  color: #6b3f36;
+  text-transform: uppercase;
+}
+
+/* 프로젝트 영역 */
+.projects{
+  position: relative;
+  margin-top: 40px;
+}
+
+/* 공통 카드 */
+.project{
+  position: absolute;
+  width: 260px;          /* ⭐ 핵심 */
+}
+
+.project img{
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.project .caption{
+  margin-top: 8px;
+  font-size: 12px;
+  text-align: center;
+  color: #6b3f36;
+  line-height: 1.5;
+}
+
+/* 위치 배치 (스크린샷 기준, 커진 크기에 맞게 조정) */
+.p1{ left: 40px;  top: 40px;  width: 220px; }
+.p2{ left: 300px; top: 80px;  width: 340px; }  /* 중앙 큰 이미지 */
+.p3{ right: 120px; top: 260px; width: 260px; }
+
+.p4{ left: 260px; top: 380px; width: 300px; }
+.p5{ right: 140px; top: 460px; width: 240px; }
+
+/* 반응형 */
+@media (max-width: 900px){
+  .work-title{
+    position: static;
+    text-align: center;
+    font-size: 72px;
+    margin-bottom: 40px;
+  }
+
+  .projects{
+    margin-top: 40px;
+  }
+
+  .project{
+    position: static;
+    width: 90%;
+    max-width: 420px;
+    margin: 0 auto 40px;
+  }
+}
+
+
